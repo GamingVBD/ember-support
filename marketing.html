@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ember — Your circle, not an audience</title>
+<meta name="description" content="Ember is an invite-only home for your closest friends. A calmer, warmer place to share with the people who actually know you." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#1a1210;      /* deep warm charcoal */
+    --night-2:#221815;
+    --ember:#ff6a2b;      /* live flame */
+    --ember-soft:#ff9a5c;
+    --gold:#ffd9a0;       /* warm glow highlight */
+    --cream:#f6ede2;      /* text on dark */
+    --muted:#b9a596;      /* dimmed warm grey */
+    --line:rgba(255,220,180,0.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--night);
+    color:var(--cream);
+    font-family:'Inter',-apple-system,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;}
+
+  /* ---- ambient glow ---- */
+  .glow{
+    position:fixed;top:-30vh;left:50%;transform:translateX(-50%);
+    width:120vw;height:100vh;pointer-events:none;z-index:0;
+    background:radial-gradient(50% 45% at 50% 40%, rgba(255,106,43,0.22), rgba(255,106,43,0.06) 45%, transparent 70%);
+    filter:blur(20px);
+  }
+
+  /* ---- hero ---- */
+  header{position:relative;z-index:1;text-align:center;padding:96px 0 40px;}
+  .flame{
+    font-size:60px;line-height:1;display:inline-block;
+    animation:flicker 4s ease-in-out infinite;
+    filter:drop-shadow(0 0 24px rgba(255,106,43,0.55));
+  }
+  @keyframes flicker{
+    0%,100%{transform:translateY(0) scale(1);opacity:1;}
+    50%{transform:translateY(-3px) scale(1.04);opacity:0.92;}
+  }
+  .eyebrow{
+    font-size:13px;letter-spacing:0.22em;text-transform:uppercase;
+    color:var(--ember-soft);margin:28px 0 14px;font-weight:600;
+  }
+  h1{
+    font-family:'Fraunces',serif;font-weight:500;
+    font-size:clamp(40px,7vw,72px);line-height:1.04;letter-spacing:-0.02em;
+    color:var(--cream);
+  }
+  h1 em{font-style:italic;color:var(--gold);}
+  .sub{
+    max-width:540px;margin:22px auto 0;font-size:clamp(16px,2.2vw,19px);
+    color:var(--muted);
+  }
+  .cta{
+    display:inline-flex;align-items:center;gap:9px;margin-top:34px;
+    background:linear-gradient(180deg,var(--ember),#e8551d);
+    color:#fff;font-weight:600;font-size:16px;
+    padding:14px 30px;border-radius:999px;text-decoration:none;
+    box-shadow:0 10px 30px rgba(255,106,43,0.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .cta:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(255,106,43,0.5);}
+  .cta-note{margin-top:14px;font-size:13px;color:var(--muted);}
+
+  /* ---- the anti-audience line ---- */
+  .thesis{position:relative;z-index:1;text-align:center;padding:80px 0 40px;}
+  .thesis p{
+    font-family:'Fraunces',serif;font-size:clamp(24px,4vw,38px);
+    font-weight:400;line-height:1.3;letter-spacing:-0.01em;max-width:760px;margin:0 auto;
+    color:var(--cream);
+  }
+  .thesis .strike{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--ember);}
+  .thesis em{font-style:italic;color:var(--gold);}
+
+  /* ---- features ---- */
+  .features{position:relative;z-index:1;padding:60px 0 40px;}
+  .feat{
+    display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:start;
+    padding:34px 0;border-top:1px solid var(--line);
+  }
+  .feat:last-child{border-bottom:1px solid var(--line);}
+  .feat .mark{
+    font-family:'Fraunces',serif;font-size:20px;color:var(--ember);
+    width:46px;height:46px;border:1px solid var(--line);border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--night-2);
+  }
+  .feat h3{font-family:'Fraunces',serif;font-weight:500;font-size:26px;letter-spacing:-0.01em;margin-bottom:6px;}
+  .feat h3 span{color:var(--ember-soft);}
+  .feat p{color:var(--muted);font-size:16px;max-width:560px;}
+
+  /* ---- values strip ---- */
+  .values{position:relative;z-index:1;text-align:center;padding:70px 0 30px;}
+  .values h2{font-family:'Fraunces',serif;font-weight:500;font-size:clamp(26px,4vw,34px);letter-spacing:-0.01em;margin-bottom:16px;}
+  .values p{color:var(--muted);max-width:620px;margin:0 auto;font-size:16.5px;}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px;}
+  .chip{
+    font-size:13.5px;color:var(--gold);border:1px solid var(--line);
+    padding:8px 16px;border-radius:999px;background:var(--night-2);
+  }
+
+  /* ---- closing ---- */
+  .close{position:relative;z-index:1;text-align:center;padding:90px 0 40px;}
+  .close p{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(22px,3.5vw,30px);color:var(--cream);margin-bottom:26px;}
+
+  footer{position:relative;z-index:1;text-align:center;padding:50px 0;border-top:1px solid var(--line);margin-top:40px;color:var(--muted);font-size:13.5px;}
+  footer a{color:var(--ember-soft);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+
+  @media (max-width:560px){
+    .feat{grid-template-columns:1fr;gap:12px;}
+    .feat .mark{width:40px;height:40px;font-size:17px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .flame{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+</style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <div class="wrap">
+
+    <header>
+      <div class="flame">🔥</div>
+      <p class="eyebrow">Invite only</p>
+      <h1>Your circle,<br><em>not an audience.</em></h1>
+      <p class="sub">Ember is a calmer, warmer home for your closest friends — the handful of people who actually know you. No followers. No performing. Just your people, gathered close.</p>
+      <a class="cta" href="#invite">Get an invite →</a>
+      <p class="cta-note">You'll need an invitation from someone already on Ember.</p>
+    </header>
+
+    <section class="thesis">
+      <p>Everyone else is building for <span class="strike">reach</span>. Ember is built for <em>the people you'd actually text back.</em></p>
+    </section>
+
+    <section class="features">
+      <div class="feat">
+        <div class="mark">✦</div>
+        <div>
+          <h3>Sparks <span>— thinking of you</span></h3>
+          <p>The lightest way to reach out. One tap sends a quiet signal to someone that they crossed your mind. No caption, no pressure — just warmth.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="mark">✦</div>
+        <div>
+          <h3>Letters <span>— for the real things</span></h3>
+          <p>Some things deserve more than a text. Letters are slow, heartfelt, and personal — the kind of message you'd actually want to keep.</p>
+        </div>
+      </div>
+      <div class="feat">
+        <div class="mark">✦</div>
+        <div>
+          <h3>Constellations <span>— your inner circle</span></h3>
+          <p>See the people closest to you the way it feels: a small, glowing map of your circle. The more you share, the brighter it gets.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="values">
+      <h2>Built to feel good, not to trap you.</h2>
+      <p>Ember has wellbeing tools and gentle nudges built in, because a place for your closest people shouldn't be fighting for your attention. No ads. No data selling. No tracking you across other apps. Real people, real moments — nothing artificial in your feed.</p>
+      <div class="chips">
+        <span class="chip">No ads</span>
+        <span class="chip">No tracking</span>
+        <span class="chip">No AI slop</span>
+        <span class="chip">Wellbeing built in</span>
+        <span class="chip">You own your exit</span>
+      </div>
+    </section>
+
+    <section class="close" id="invite">
+      <p>Pull up a chair by the fire.<br>Your people are already here.</p>
+      <a class="cta" href="mailto:petermusila3@gmail.com?subject=Ember%20invite%20request">Request an invite →</a>
+    </section>
+
+    <footer>
+      <p>© 2026 Ember · <a href="https://gamingvbd.github.io/ember-support/#support">Support</a> · <a href="https://gamingvbd.github.io/ember-support/#privacy">Privacy</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
