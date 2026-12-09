@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim your GITEX 2026 badge | Ember</title>
+<meta name="theme-color" content="#FCF8ED">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,600,100,1&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  .claim{max-width:460px;margin:0 auto;padding:32px 24px 72px;text-align:center}
+  .medal{width:132px;height:132px;margin:8px auto 26px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#FFB37A,#FF7A3D 55%,#C9481A);
+    box-shadow:0 0 0 8px rgba(255,122,61,.14),0 18px 40px -12px rgba(201,72,26,.55)}
+  .medal svg{width:58px;height:58px}
+  .claim h1{font:600 clamp(2rem,7vw,2.6rem)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px;font-variation-settings:"SOFT" 100,"WONK" 1}
+  .claim p{color:var(--ink-soft);margin:0 auto 28px;max-width:34ch}
+  .stack{display:grid;gap:12px}
+  .stack .btn{justify-content:center;font-size:1.05rem;padding:16px 24px}
+  .btn-ember{background:#FF7A3D;color:#fff}
+  .btn-ember:hover{background:#ec6a2e}
+  .btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #E2D3B9}
+  ol.how{text-align:left;color:var(--ink-soft);margin:36px 0 0;padding-left:1.2em;font-size:.97rem}
+  ol.how li{margin-bottom:6px}
+  .note{font-size:.9rem;color:var(--ink-soft);margin-top:18px;min-height:1.4em}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+  <a class="brand" href="./"><img src="assets/ember-mark.png" alt="">Ember</a>
+</header>
+<main class="claim">
+  <div class="medal" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.9 5.6L19.5 9.5l-5.6 1.9L12 17l-1.9-5.6L4.5 9.5l5.6-1.9zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9zM5 15l.7 1.8 1.8.7-1.8.7L5 20l-.7-1.8L2.5 17.5l1.8-.7z"/></svg>
+  </div>
+  <h1>Your GITEX 2026 badge</h1>
+  <p>Thanks for visiting us at GITEX. Claim a badge for your Ember profile that only people who met us there can get.</p>
+
+  <div class="stack">
+    <a class="btn btn-ember" id="claim" href="ember://badge">Claim my badge</a>
+    <a class="btn btn-ghost" href="https://apps.apple.com/app/ember-close-friends-only/id6760385926">Get Ember on the App Store</a>
+  </div>
+  <div class="note" id="note" role="status"></div>
+
+  <ol class="how">
+    <li>Don't have Ember yet? Download it and create your account.</li>
+    <li>Come back to this page, or scan the QR again, and tap <strong>Claim my badge</strong>.</li>
+    <li>The badge appears on your profile straight away.</li>
+  </ol>
+</main>
+<script>
+  (function () {
+    var k = new URLSearchParams(location.search).get('k');
+    var btn = document.getElementById('claim');
+    var note = document.getElementById('note');
+    if (!k) {
+      btn.removeAttribute('href');
+      btn.style.opacity = .5;
+      note.textContent = 'This link is missing its badge code. Please scan the QR code at the stand again.';
+      return;
+    }
+    btn.href = 'ember://badge?k=' + encodeURIComponent(k);
+    btn.addEventListener('click', function () {
+      setTimeout(function () {
+        if (!document.hidden) note.textContent = "Nothing happened? Make sure Ember is installed and up to date, then try again.";
+      }, 1800);
+    });
+  })();
+</script>
+</body>
+</html>
